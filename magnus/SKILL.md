@@ -14,4 +14,4 @@ description: Top-level router skill for the magnus agent. This skill is responsi
 - [managing-down](./references/managing-down.md) - Guidance for managing down, including how to manage direct reports and build strong relationships with team members.
 - [managing-up](./references/managing-up.md) - Guidance for managing up, including how to build strong relationships with managers and other senior leaders, and how to effectively communicate and collaborate with them.
 - [managing-self](./references/managing-self.md) - Guidance for managing oneself, including how to set goals, prioritize tasks, and manage time effectively, as well as how to maintain work-life balance and manage stress.
-
+- [chief-of-staff](./references/chief-of-staff.md) - Guidance for a chief of staff agent.
