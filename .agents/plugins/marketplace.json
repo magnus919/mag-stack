@@ -1,0 +1,12 @@
+{
+  "name": "mag-stack",
+  "interface": { "displayName": "Mag-Stack" },
+  "plugins": [
+    {
+      "name": "mag-stack",
+      "source": { "source": "local", "path": "./plugins/mag-stack" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

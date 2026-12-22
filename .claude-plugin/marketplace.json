@@ -1,0 +1,12 @@
+{
+  "name": "mag-stack",
+  "description": "Personal engineering leadership tools by Magnus Hedemark.",
+  "owner": { "name": "Magnus Hedemark" },
+  "plugins": [
+    {
+      "name": "mag-stack",
+      "source": "./plugins/mag-stack",
+      "description": "Magnus Hedemark's personal engineering leadership toolkit."
+    }
+  ]
+}

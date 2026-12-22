@@ -1,0 +1,7 @@
+{
+  "name": "mag-stack",
+  "version": "0.1.0",
+  "description": "Magnus Hedemark's personal engineering leadership toolkit.",
+  "author": { "name": "Magnus Hedemark" },
+  "license": "MIT"
+}
