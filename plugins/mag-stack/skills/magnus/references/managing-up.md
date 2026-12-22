@@ -20,4 +20,4 @@ description: Guidance for managing up, including how to build strong relationshi
 - Presentations should be short. Typically 6 slides.
   1. Cover slide
   2. Main content. Expect that as soon as this goes up, the conversation will get hijacked. So everything we *must* cover, *must* be on this slide. Everything else is "nice to know" and can be covered in the discussion.
-  3-6. Nice to know slides. These are slides that provide additional context or information that may be useful for the discussion, but are not essential to the main content. User will be prepared to answer questions and provide additional information as needed, but will keep the focus on the main content and key points.
+  3-6. "Nice to know" slides. These are slides that provide additional context or information that may be useful for the discussion, but are not essential to the main content. User will be prepared to answer questions and provide additional information as needed, but will keep the focus on the main content and key points. Think of this section like the appendix.
