@@ -9,7 +9,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins/mag-stack"
-SKILL = PLUGIN / "skills/magnus"
+SKILLS = PLUGIN / "skills"
 
 
 def require(condition, message):
@@ -39,13 +39,22 @@ def validate(archive=None):
     for item in (PLUGIN, *PLUGIN.rglob("*")):
         require(not item.is_symlink(), f"Symlink in package: {item}")
     files = {p for p in PLUGIN.rglob("*") if p.is_file()}
-    index = SKILL / "SKILL.md"
-    refs = set((SKILL / "references").glob("*.md"))
-    require(files == refs | {index, PLUGIN / "plugin.json", PLUGIN / ".claude-plugin/plugin.json"},
-            "Unexpected or missing plugin files")
+    skills = sorted(SKILLS.iterdir())
+    require(SKILLS / "magnus" in skills, "Missing magnus entry point")
+    expected = {PLUGIN / "plugin.json", PLUGIN / ".claude-plugin/plugin.json"}
+    for skill in skills:
+        expected.update(validate_skill(skill, archive if skill.name == "magnus" else None))
+    require(files == expected, "Unexpected or missing plugin files")
+    print(f"Validated mag-stack {manifest['version']} with skills {', '.join(s.name for s in skills)}")
+
+
+def validate_skill(skill, archive=None):
+    require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", skill.name), f"Invalid name: {skill}")
+    index = skill / "SKILL.md"
+    refs = set((skill / "references").glob("*.md"))
     start, header, body = index.read_text(encoding="utf-8").split("---\n", 2)
     meta = yaml.safe_load(header)
-    require(not start and meta["name"] == SKILL.name and meta["description"].strip() and body.strip(),
+    require(not start and meta["name"] == skill.name and meta["description"].strip() and body.strip(),
             "Invalid skill header or empty body")
     linked = set()
     for doc in refs | {index}:
@@ -56,15 +65,15 @@ def validate(archive=None):
             require(dest in refs | {index}, f"Invalid link in {doc.name}: {target}")
             if doc == index:
                 linked.add(dest)
-    require(linked == refs and refs, "Router must link each reference")
+    require(linked == refs and (refs or skill.name != "magnus"), "Router must link each reference")
     if archive:
         with ZipFile(archive) as bundle:
-            expected = {str(p.relative_to(SKILL.parent)): p for p in refs | {index}}
+            expected = {str(p.relative_to(skill.parent)): p for p in refs | {index}}
             names = [n for n in bundle.namelist() if n not in ("magnus/", "magnus/references/")]
             require(sorted(names) == sorted(expected), "Unexpected archive contents")
             for name, source in expected.items():
                 require(bundle.read(name) == source.read_bytes(), f"Archive mismatch: {name}")
-    print(f"Validated mag-stack {manifest['version']} and {len(refs)} references")
+    return refs | {index}
 
 
 if __name__ == "__main__":

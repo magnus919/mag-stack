@@ -13,7 +13,7 @@ The `/magnus` skill is the entry point to this collection and will route among o
 ## Install Mag-Stack
 
 The marketplace and plugin are both named `mag-stack`. The plugin contains
-one skill, [magnus](plugins/mag-stack/skills/magnus/SKILL.md), and its five
+[magnus](plugins/mag-stack/skills/magnus/SKILL.md) and its five
 references. If you linked the old `magnus/` directory, update that link to
 `plugins/mag-stack/skills/magnus/` or disable the standalone copy before
 installing the plugin.
@@ -43,7 +43,29 @@ Start a fresh session and check the slash menu for `/mag-stack:magnus`.
 
 ### Hermes Agent
 
-Install the skill directly from GitHub through Hermes Skills Hub. No local
+**Full collection.** Clone once, or use an existing checkout.
+
+```sh
+git clone https://github.com/magnus919/mag-stack.git ~/mag-stack
+```
+
+Append the checkout's skills directory to `skills.external_dirs` in your
+active Hermes profile's `config.yaml` (normally `~/.hermes/config.yaml`).
+Keep any existing entries and adjust the path if you cloned elsewhere.
+
+```yaml
+skills:
+  external_dirs:
+    - ~/mag-stack/plugins/mag-stack/skills
+```
+
+Start a new Hermes session. Hermes reads the collection directly from disk.
+Review updates, run `git -C ~/mag-stack pull --ff-only` and start a fresh
+session to pick up new skills. Remove the directory entry to disconnect
+the collection. A separately installed skill with the same name can take
+precedence over the checkout.
+
+**Single skill.** Install only `magnus` directly from GitHub through Hermes Skills Hub. No local
 checkout or plugin marketplace registration is required.
 
 ```sh
