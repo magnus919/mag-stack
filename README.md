@@ -41,9 +41,22 @@ claude plugin install mag-stack@mag-stack
 Start a fresh session and check the slash menu for `/mag-stack:magnus`.
 [Claude Code namespaces plugin skills](https://code.claude.com/docs/en/plugins/install).
 
+### Hermes Agent
+
+Install the skill directly from GitHub through Hermes Skills Hub. No local
+checkout or plugin marketplace registration is required.
+
+```sh
+hermes skills install magnus919/mag-stack/plugins/mag-stack/skills/magnus
+```
+
+Review the community skill prompt before confirming. Hermes installs
+`magnus` with all five references. To remove it, run
+`hermes skills uninstall magnus`.
+
 ### GitHub and personal uploads
 
-Once these catalogs are on the default branch, replace `"$PWD"` in the
+For Codex and Claude Code, replace `"$PWD"` in the
 marketplace command with `magnus919/mag-stack`. Fork users should substitute
 their own repository. Keep the second command unchanged.
 
