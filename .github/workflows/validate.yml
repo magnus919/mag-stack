@@ -26,8 +26,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
-      - name: Install pinned Hermes Agent
-        run: python -m pip install "https://github.com/NousResearch/hermes-agent/archive/a6a705983d77be85fa50121eb5f7768f4f6c321d.zip"
+      - name: Check out pinned Hermes Agent
+        uses: actions/checkout@v4
+        with:
+          repository: NousResearch/hermes-agent
+          ref: a6a705983d77be85fa50121eb5f7768f4f6c321d
+          path: .hermes-source
+          persist-credentials: false
+      # Hermes rejects regular wheel builds.
+      - run: python -m pip install -e .hermes-source
       - name: Discover the entire checkout through Hermes external_dirs
         env:
           HERMES_HOME: ${{ runner.temp }}/hermes-collection
